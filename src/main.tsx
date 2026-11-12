@@ -5,7 +5,8 @@ import App from "./App";
 import "./index.css";
 
 const isFile = window.location.protocol === "file:";
-const Router = isFile ? HashRouter : BrowserRouter;
+const embedded = window.self !== window.top;
+const Router = isFile || embedded ? HashRouter : BrowserRouter;
 const base = import.meta.env.BASE_URL;
 const basename = base.startsWith("/") && base !== "/" ? base.replace(/\/$/, "") : undefined;
 
