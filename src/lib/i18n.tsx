@@ -13,6 +13,10 @@ import en, { type Dict } from "./locales/en";
 import fa from "./locales/fa";
 import ar from "./locales/ar";
 import { de, fr, id, nl } from "./locales/others";
+import { nlExtra } from "./locales/extra-nl";
+import { deExtra } from "./locales/extra-de";
+import { frExtra } from "./locales/extra-fr";
+import { idExtra } from "./locales/extra-id";
 
 export type TKey = keyof Dict;
 
@@ -30,10 +34,10 @@ const DICTS: Record<Locale, Dict> = {
   en,
   fa: fa as Dict,
   ar: ar as Dict,
-  nl: nl as Dict,
-  de: de as Dict,
-  id: id as Dict,
-  fr: fr as Dict,
+  nl: { ...en, ...nl, ...nlExtra } as Dict,
+  de: { ...en, ...de, ...deExtra } as Dict,
+  id: { ...en, ...id, ...idExtra } as Dict,
+  fr: { ...en, ...fr, ...frExtra } as Dict,
 };
 
 const FALLBACK: Dict = en;

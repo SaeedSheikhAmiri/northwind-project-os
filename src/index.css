@@ -134,8 +134,8 @@
 
   .btn {
     @apply inline-flex items-center justify-center gap-2 h-9 px-3.5 rounded-field text-sm font-semibold
-      transition-colors duration-150 cursor-pointer select-none whitespace-nowrap
-      disabled:opacity-50 disabled:pointer-events-none;
+      transition-[background-color,color,border-color,box-shadow,transform] duration-150 cursor-pointer select-none whitespace-nowrap
+      active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-sm {
@@ -160,7 +160,7 @@
 
   .icon-btn {
     @apply inline-flex h-8 w-8 items-center justify-center rounded-full text-muted
-      transition-colors duration-150 hover:bg-canvas-deep hover:text-ink cursor-pointer;
+      transition-[background-color,color,transform] duration-150 hover:bg-canvas-deep hover:text-ink active:scale-90 cursor-pointer;
   }
 
   .input {
@@ -192,12 +192,23 @@
     @apply text-2xs font-bold uppercase tracking-[0.09em] text-faint;
   }
 
+  html[lang="fa"] .label,
+  html[lang="ar"] .label {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  html[lang="de"] .label {
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
   .pill {
     @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-[3px] text-xs font-semibold leading-4;
   }
 
   .menu {
-    @apply absolute z-50 rounded-xl border border-line bg-surface shadow-pop animate-fade-in;
+    @apply absolute z-50 origin-top rounded-xl border border-line bg-surface shadow-pop animate-pop-in;
   }
 
   .nav-item {
@@ -248,6 +259,65 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  .page-enter {
+    animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .rise-list > * {
+    animation: fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .rise-list > *:nth-child(1) { animation-delay: 20ms; }
+  .rise-list > *:nth-child(2) { animation-delay: 50ms; }
+  .rise-list > *:nth-child(3) { animation-delay: 80ms; }
+  .rise-list > *:nth-child(4) { animation-delay: 110ms; }
+  .rise-list > *:nth-child(5) { animation-delay: 140ms; }
+  .rise-list > *:nth-child(6) { animation-delay: 170ms; }
+  .rise-list > *:nth-child(7) { animation-delay: 200ms; }
+  .rise-list > *:nth-child(8) { animation-delay: 230ms; }
+  .rise-list > *:nth-child(n + 9) { animation-delay: 260ms; }
+
+  .drawer-panel {
+    animation: drawer-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .progress-fill {
+    transform-origin: left center;
+    animation: bar-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html[dir="rtl"] .progress-fill {
+    transform-origin: right center;
+    margin-right: 0;
+    margin-left: auto;
+  }
+
+  .lift {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+
+  .lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -14px rgb(35 38 90 / 0.35);
+  }
+
+  .tap {
+    transition: transform 0.12s ease;
+  }
+
+  .tap:active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes drawer-in-rtl {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(0); }
+}
+
+[dir="rtl"] .drawer-panel {
+  animation-name: drawer-in-rtl;
 }
 
 @media (prefers-reduced-motion: reduce) {

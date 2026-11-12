@@ -232,7 +232,7 @@ export default function Profile() {
                 {(Object.keys(MODEL_LABEL) as PlanningModel[]).map((model) => {
                   const active = form.planningModel === model;
                   const full = t(MODEL_LABEL[model]);
-                  const [label, desc] = full.split(" — ");
+                  const [label, desc] = full.split(/: | — /);
                   return (
                     <button
                       key={model}

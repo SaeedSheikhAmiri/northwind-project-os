@@ -202,7 +202,7 @@ export default function Risks() {
           </Card>
 
           <div className="space-y-4">
-            <Panel title={t("risks.overdue")} icon={Clock} action={<span className="text-xs font-semibold text-faint">{m.overdue.length}</span>}>
+            <Panel title={t("risks.overdue")} icon={Clock} action={<span className="text-xs font-semibold text-faint">{fmtNumber(m.overdue.length, locale)}</span>}>
               {m.overdue.length === 0 ? (
                 <p className="py-4 text-sm text-muted">{t("common.noData")}</p>
               ) : (

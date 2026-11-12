@@ -65,7 +65,7 @@ export default function AiPanel() {
       .slice(0, 3)
       .map((r) => r.title)
       .join(locale === "fa" ? "، " : ", ");
-    const owner = focus ? members.get(focus.ownerId)?.name ?? "—" : "—";
+    const owner = focus ? members.get(focus.ownerId)?.name ?? "–" : "–";
     const statusKey = focus
       ? ({
           active: "status.active",
@@ -84,11 +84,11 @@ export default function AiPanel() {
           blockers: n(metrics.openRisks.length),
           pending: n(metrics.pending.length),
           overdue: n(metrics.overdue.length),
-          risk: top?.title ?? metrics.openRisks[0]?.title ?? "—",
+          risk: top?.title ?? metrics.openRisks[0]?.title ?? "–",
         });
       case "summary":
         return t("ai.answer.summary", {
-          project: focus?.name ?? "—",
+          project: focus?.name ?? "–",
           status: t(statusKey),
           pct: n(pct),
           owner,
@@ -105,7 +105,7 @@ export default function AiPanel() {
       case "email":
         return t("ai.answer.email", {
           owner,
-          project: focus?.name ?? "—",
+          project: focus?.name ?? "–",
           pct: n(pct),
           open: n(focusOpen),
           me: data.profile.name,
@@ -120,9 +120,9 @@ export default function AiPanel() {
         });
       case "day":
         return t("ai.answer.day", {
-          project: focus?.name ?? "—",
+          project: focus?.name ?? "–",
           pending: n(metrics.pending.length),
-          task: metrics.openTasks[0]?.title ?? "—",
+          task: metrics.openTasks[0]?.title ?? "–",
           overdue: n(metrics.overdue.length),
         });
       default:

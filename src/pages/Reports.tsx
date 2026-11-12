@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { useI18n } from "../lib/i18n";
 import { useApp } from "../lib/store";
-import { fmtDate, fmtNumber } from "../lib/dates";
+import { fmtDate, fmtNumber, fmtPct } from "../lib/dates";
 import {
   getMetrics,
   memberMap,
@@ -107,9 +107,9 @@ export default function Reports() {
     ),
     owner: members.get(p.ownerId)?.name ?? "",
     due: fmtDate(p.due, locale),
-    progress: `${projectProgress(data, p)}%`,
-    approved: `${projectApprovedPct(data, p)}%`,
-    health: `${projectHealth(data, p)}%`,
+    progress: fmtPct(projectProgress(data, p), locale),
+    approved: fmtPct(projectApprovedPct(data, p), locale),
+    health: fmtPct(projectHealth(data, p), locale),
   }));
 
   const summary = t("reports.summaryText", {
@@ -195,7 +195,7 @@ th{background:#f3f4f9;font-size:11px;text-transform:uppercase;letter-spacing:.06
         }
       />
       <PageBody>
-        <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="rise-list mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {kpis.map((k) => (
             <Card key={k.label} className="flex items-center justify-between gap-3 px-5 py-4">
               <div>
@@ -238,12 +238,12 @@ th{background:#f3f4f9;font-size:11px;text-transform:uppercase;letter-spacing:.06
           </div>
         </Card>
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="rise-list grid gap-4 lg:grid-cols-2">
           <Panel title={t("reports.tasksByStatus")} icon={ListChecks}>
             <div className="flex flex-col items-center gap-5 sm:flex-row">
               <Donut
                 data={taskSlices}
-                centerValue={data.tasks.length}
+                centerValue={n(data.tasks.length)}
                 centerLabel={t("reports.donutTotal")}
                 ariaLabel={t("reports.tasksByStatus")}
               />
@@ -263,7 +263,7 @@ th{background:#f3f4f9;font-size:11px;text-transform:uppercase;letter-spacing:.06
             <div className="flex flex-col items-center gap-5 sm:flex-row">
               <Donut
                 data={projectSlices}
-                centerValue={data.projects.length}
+                centerValue={n(data.projects.length)}
                 centerLabel={t("reports.donutTotal")}
                 ariaLabel={t("reports.projectsByStatus")}
               />
@@ -282,7 +282,7 @@ th{background:#f3f4f9;font-size:11px;text-transform:uppercase;letter-spacing:.06
           <Panel title={t("reports.launchReadiness")} icon={Gauge}>
             <div className="mb-3 flex items-end justify-between gap-3">
               <div>
-                <div className="text-[26px] font-bold leading-8">{n(avgReady)}%</div>
+                <div className="text-[26px] font-bold leading-8">{fmtPct(avgReady, locale)}</div>
                 <div className="text-xs text-muted">{t("reports.avgApproved")}</div>
               </div>
               <span className="text-2xs text-faint">
@@ -296,7 +296,7 @@ th{background:#f3f4f9;font-size:11px;text-transform:uppercase;letter-spacing:.06
                   <li key={p.id}>
                     <div className="mb-1 flex items-center justify-between gap-2 text-sm">
                       <span className="truncate font-medium text-ink-soft">{p.name}</span>
-                      <span className="shrink-0 text-xs text-muted">{n(pct)}%</span>
+                      <span className="shrink-0 text-xs text-muted">{fmtPct(pct, locale)}</span>
                     </div>
                     <Progress value={pct} tone={pct >= 60 ? "good" : pct >= 30 ? "brand" : "warn"} />
                   </li>

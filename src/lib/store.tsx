@@ -1,13 +1,15 @@
 import {
   createContext,
-  useCallback,
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
-import { buildDemo } from "./demo";
+import { buildDemo, localizeDemoData } from "./demo";
+import { demoText } from "./demo-locales";
+import { useI18n } from "./i18n";
 import { addDays, uid } from "./dates";
 import type {
   Activity,
@@ -18,6 +20,7 @@ import type {
   BoardNode,
   CalEvent,
   ID,
+  Locale,
   Notification,
   Priority,
   Profile,
@@ -25,17 +28,18 @@ import type {
 
 const STORAGE_KEY = "northwind.data.v3";
 
-function load(): AppData {
+function load(locale: Locale): AppData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as AppData;
-      if (parsed && parsed.version === 1 && parsed.projects) return parsed;
+      if (parsed && parsed.version === 1 && parsed.projects)
+        return localizeDemoData(parsed, locale);
     }
   } catch {
     /* fall through to demo */
   }
-  return buildDemo();
+  return buildDemo(locale);
 }
 
 const makeActivity = (
@@ -110,7 +114,15 @@ export type Actions = {
 const AppContext = createContext<{ data: AppData; actions: Actions } | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [data, setData] = useState<AppData>(load);
+  const { locale } = useI18n();
+  const [data, setData] = useState<AppData>(() => load(locale));
+  const localeRef = useRef(locale);
+
+  useEffect(() => {
+    if (localeRef.current === locale) return;
+    localeRef.current = locale;
+    setData((d) => localizeDemoData(d, locale));
+  }, [locale]);
 
   useEffect(() => {
     const handle = window.setTimeout(() => {
@@ -124,6 +136,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [data]);
 
   const actions = useMemo<Actions>(() => {
+    const notifText = (key: string, vars: Record<string, string>) =>
+      demoText(locale, key).replace(/\{(\w+)\}/g, (_, name: string) => vars[name] ?? `{${name}}`);
     const approve = (id: ID) => {
       const now = new Date().toISOString();
       setData((d) => {
@@ -168,7 +182,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
               : a
           ),
           activity: [makeActivity(d, "approved", ap.title, now), ...d.activity],
-          notifications: [makeNotification(`${ap.title} was approved`, "approval", now), ...d.notifications],
+          notifications: [makeNotification(notifText("notif.approved", { title: ap.title }), "approval", now), ...d.notifications],
         };
       });
     };
@@ -189,7 +203,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             p.id === ap.phaseId ? { ...p, approval: "rejected" as const } : p
           ),
           notifications: [
-            makeNotification(`${ap.title} needs rework`, "approval", now),
+            makeNotification(notifText("notif.rework", { title: ap.title }), "approval", now),
             ...d.notifications,
           ],
         };
@@ -272,7 +286,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           ...d.risks,
         ],
         activity: [makeActivity(d, "created_risk", input.title, now), ...d.activity],
-        notifications: [makeNotification(`New risk: ${input.title}`, "risk", now), ...d.notifications],
+        notifications: [makeNotification(notifText("notif.newRisk", { title: input.title }), "risk", now), ...d.notifications],
       }));
     };
 
@@ -361,7 +375,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }));
     };
 
-    const resetDemo = () => setData(buildDemo());
+    const resetDemo = () => setData(buildDemo(locale));
 
     return {
       resetDemo,
@@ -381,7 +395,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       markAllRead,
       markRead,
     };
-  }, []);
+  }, [locale]);
 
   const value = useMemo(() => ({ data, actions }), [data, actions]);
 

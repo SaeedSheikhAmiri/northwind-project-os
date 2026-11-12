@@ -3,7 +3,7 @@ import type { Locale } from "./types";
 const INTL: Record<Locale, string> = {
   en: "en-US",
   fa: "fa-IR-u-ca-gregory",
-  ar: "ar-u-ca-gregory",
+  ar: "ar-u-ca-gregory-nu-arab",
   nl: "nl-NL",
   de: "de-DE",
   id: "id-ID",
@@ -56,6 +56,15 @@ export function fmtNumber(n: number, locale: Locale) {
   } catch {
     return String(n);
   }
+}
+
+export function percentSign(locale: Locale) {
+  return locale === "fa" || locale === "ar" ? "٪" : "%";
+}
+
+export function fmtPct(value: number, locale: Locale, digits = 0) {
+  const rounded = digits > 0 ? Number(value.toFixed(digits)) : Math.round(value);
+  return `${fmtNumber(rounded, locale)}${percentSign(locale)}`;
 }
 
 export function relTime(iso: string, locale: Locale) {

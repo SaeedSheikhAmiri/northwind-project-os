@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
+  ArrowRight,
   CalendarDays,
   Check,
   CircleAlert,
@@ -23,6 +24,7 @@ import {
   addDays,
   fmtDate,
   fmtNumber,
+  fmtPct,
   fromDateInput,
   isOverdue,
   relTime,
@@ -64,7 +66,7 @@ import {
 
 export default function ProjectDetail() {
   const { id } = useParams();
-  const { t, locale } = useI18n();
+  const { t, locale, dir } = useI18n();
   const { data, actions } = useApp();
   const navigate = useNavigate();
   const members = memberMap(data);
@@ -90,7 +92,7 @@ export default function ProjectDetail() {
             title={t("common.notFound")}
             action={
               <Link to="/projects">
-                <Button variant="secondary" icon={ArrowLeft}>
+                <Button variant="secondary" icon={dir === "rtl" ? ArrowRight : ArrowLeft}>
                   {t("project.back")}
                 </Button>
               </Link>
@@ -179,8 +181,7 @@ export default function ProjectDetail() {
               <HeartPulse size={15} className="text-faint" aria-hidden />
             </div>
             <div className="mt-1 flex items-baseline gap-1">
-              <span className="text-[24px] font-bold leading-7">{fmtNumber(health, locale)}</span>
-              <span className="text-sm text-muted">%</span>
+              <span className="text-[24px] font-bold leading-7">{fmtPct(health, locale)}</span>
             </div>
             <Progress value={health} tone={healthTone} className="mt-2" />
           </Card>
@@ -190,8 +191,7 @@ export default function ProjectDetail() {
               <ListChecks size={15} className="text-faint" aria-hidden />
             </div>
             <div className="mt-1 flex items-baseline gap-1">
-              <span className="text-[24px] font-bold leading-7">{fmtNumber(progress, locale)}</span>
-              <span className="text-sm text-muted">%</span>
+              <span className="text-[24px] font-bold leading-7">{fmtPct(progress, locale)}</span>
             </div>
             <Progress value={progress} className="mt-2" />
             <div className="mt-1.5 text-xs text-muted">
@@ -523,7 +523,7 @@ function PhaseRow({
           )}
           <span className="ms-auto inline-flex items-center gap-2">
             <Progress value={phase.progress} className="w-16" />
-            <span className="font-semibold text-ink-soft">{fmtNumber(phase.progress, locale)}%</span>
+            <span className="font-semibold text-ink-soft">{fmtPct(phase.progress, locale)}</span>
           </span>
         </div>
       </Card>

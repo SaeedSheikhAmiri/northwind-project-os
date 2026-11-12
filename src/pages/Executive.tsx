@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { useI18n, type TKey } from "../lib/i18n";
 import { useApp } from "../lib/store";
-import { fmtDate, fmtNumber, relTime } from "../lib/dates";
+import { fmtDate, fmtNumber, fmtPct, relTime } from "../lib/dates";
 import {
   getMetrics,
   memberMap,
@@ -159,12 +159,12 @@ export default function Executive() {
               {t("exec.nextBlocker", { n: n(m.openRisks.length) })}
             </Link>
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+          <div className="rise-list mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
             {brief.map((b) => {
               const inner = (
                 <>
                   <div className="flex items-start justify-between gap-1">
-                    <span className="label truncate pe-1" title={b.label}>
+                    <span className="label block min-w-0 break-words pe-1 leading-[1.35]" title={b.label}>
                       {b.label}
                     </span>
                     <span
@@ -199,7 +199,7 @@ export default function Executive() {
           </div>
         </Card>
 
-        <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <div className="rise-list grid grid-cols-2 gap-3 xl:grid-cols-4">
           <Kpi label={t("exec.kpiActive")} value={n(m.projectCounts.active)} icon={Building2} tone="brand" />
           <Kpi label={t("exec.kpiAtRisk")} value={n(m.atRisk.length)} icon={ShieldAlert} tone="warn" />
           <Kpi label={t("exec.kpiPending")} value={n(m.pending.length)} icon={ClipboardCheck} tone="violet" />
@@ -269,7 +269,7 @@ export default function Executive() {
                               : t("exec.riskLow")}
                         </Badge>
                       ) : (
-                        <Badge tone="good">—</Badge>
+                        <Badge tone="good">–</Badge>
                       )}
                       <div className="mt-1 text-xs text-muted">
                         {t("exec.blockersOverdue", { b: n(blockers), o: n(overdue) })}
@@ -407,7 +407,7 @@ export default function Executive() {
                   >
                     {focus.name}
                   </Link>
-                  <span className="text-md font-bold">{n(m.focusApproved)}%</span>
+                  <span className="text-md font-bold">{fmtPct(m.focusApproved, locale)}</span>
                 </div>
                 <div className="text-xs text-muted">
                   {t("exec.launchDate", { date: fmtDate(focus.due, locale) })}
@@ -453,7 +453,7 @@ export default function Executive() {
                       <p className="mt-1 line-clamp-2 text-sm text-muted">{p.description}</p>
                       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-faint">
                         <span>{t("exec.now")}:</span>
-                        <span className="font-medium text-ink-soft">{current?.name ?? "—"}</span>
+                        <span className="font-medium text-ink-soft">{current?.name ?? "–"}</span>
                         {current && <PhaseStatusPill status={current.status} />}
                       </div>
                     </Link>

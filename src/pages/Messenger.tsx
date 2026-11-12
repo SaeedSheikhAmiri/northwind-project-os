@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useI18n } from "../lib/i18n";
 import { useApp } from "../lib/store";
-import { relTime } from "../lib/dates";
+import { fmtNumber, relTime } from "../lib/dates";
 import { memberMap } from "../lib/metrics";
 import type { Channel } from "../lib/types";
 import {
@@ -195,12 +195,12 @@ export default function Messenger() {
                     <Avatar member={dmMember(active)} size="lg" />
                   )}
                   <div className="min-w-0 flex-1">
-                    <h2 className="truncate text-md font-semibold">
+                    <h2 dir="auto" className="truncate text-md font-semibold">
                       {active.kind === "channel" ? `#${active.name}` : active.name}
                     </h2>
                     <p className="truncate text-2xs text-faint">
                       {active.kind === "channel"
-                        ? t("messenger.members", { n: active.memberIds.length })
+                        ? t("messenger.members", { n: fmtNumber(active.memberIds.length, locale) })
                         : dmMember(active)?.role}
                     </p>
                   </div>
@@ -341,10 +341,10 @@ export default function Messenger() {
                   ) : (
                     <Avatar member={dmMember(active)} size="xl" />
                   )}
-                  <p className="mt-2 text-md font-semibold">{active.kind === "channel" ? `#${active.name}` : active.name}</p>
+                  <p dir="auto" className="mt-2 text-md font-semibold">{active.kind === "channel" ? `#${active.name}` : active.name}</p>
                   <p className="mt-0.5 text-2xs text-muted">
                     {active.kind === "channel"
-                      ? t("messenger.members", { n: active.memberIds.length })
+                      ? t("messenger.members", { n: fmtNumber(active.memberIds.length, locale) })
                       : dmMember(active)?.role}
                   </p>
                 </div>

@@ -87,7 +87,7 @@ export function BarList({
           <div className="w-24 shrink-0 truncate text-sm text-ink-soft">{item.label}</div>
           <div className="h-2 flex-1 overflow-hidden rounded-full bg-canvas-deep">
             <div
-              className="h-full rounded-full"
+              className="progress-fill h-full rounded-full"
               style={{
                 width: `${(item.value / max) * 100}%`,
                 backgroundColor: item.color ?? "#4a51c2",

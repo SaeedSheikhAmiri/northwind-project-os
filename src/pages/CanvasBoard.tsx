@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
+  ArrowRight,
   BadgeCheck,
   CheckCircle2,
   GitBranch,
@@ -19,7 +20,7 @@ import {
 } from "lucide-react";
 import { useI18n, type TKey } from "../lib/i18n";
 import { useApp } from "../lib/store";
-import { uid } from "../lib/dates";
+import { fmtNumber, fmtPct, uid } from "../lib/dates";
 import { projectMap } from "../lib/metrics";
 import type { BoardNode, BoardNodeType, Tone } from "../lib/types";
 import {
@@ -315,7 +316,7 @@ export default function CanvasBoard() {
             title={t("common.notFound")}
             action={
               <Link to="/canvas">
-                <Button variant="secondary" icon={ArrowLeft}>{t("canvas.back")}</Button>
+                <Button variant="secondary" icon={dir === "rtl" ? ArrowRight : ArrowLeft}>{t("canvas.back")}</Button>
               </Link>
             }
           />
@@ -357,7 +358,7 @@ export default function CanvasBoard() {
             {project && <span className="rounded-full bg-canvas-deep px-2 py-0.5 text-2xs font-medium text-ink-soft">{project.name}</span>}
             <span>{t("canvas.autosaved")}</span>
             <span className="text-faint">·</span>
-            <span>{t("canvas.nodeCount", { n: nodes.length })}</span>
+            <span>{t("canvas.nodeCount", { n: fmtNumber(nodes.length, locale) })}</span>
           </span>
         }
         actions={
@@ -525,7 +526,7 @@ export default function CanvasBoard() {
             </div>
           </div>
 
-          <div className="absolute start-3 top-3 z-20 flex flex-col gap-0.5 rounded-[12px] border border-line bg-surface/95 p-1 shadow-pop backdrop-blur">
+          <div className="absolute start-3 top-3 z-20 grid grid-cols-5 gap-0.5 rounded-[12px] border border-line bg-surface/95 p-1 shadow-pop backdrop-blur sm:flex sm:flex-col">
             {TOOLS.map((item) => {
               const active = tool === item.tool;
               return (
@@ -561,7 +562,7 @@ export default function CanvasBoard() {
               className="h-8 w-8"
             />
             <span className="min-w-[46px] text-center text-xs font-semibold text-ink-soft" aria-label={t("canvas.zoom")}>
-              {Math.round(zoom * 100)}%
+              {fmtPct(zoom * 100, locale)}
             </span>
             <IconButton
               icon={Plus}

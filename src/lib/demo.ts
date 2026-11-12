@@ -1,5 +1,6 @@
-import type { AppData, Board, ChatMessage, Member, Phase, Project, Task } from "./types";
+import type { AppData, Board, ChatMessage, Locale, Member, Phase, Project, Task } from "./types";
 import { addDays } from "./dates";
+import { demoText, demoValue } from "./demo-locales";
 import en from "./locales/en";
 
 const ago = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString();
@@ -330,7 +331,7 @@ const boards: Board[] = [
 const messages: ChatMessage[] = [
   { id: "msg1", channelId: "c_general", authorId: "u_daniel", text: "The new tab bar is in staging. Deep-link fixes land tomorrow.", at: ago(3) },
   { id: "msg2", channelId: "c_general", authorId: "u_saeed", text: "Nice. Let's keep the Android gesture bug as the top blocker this week.", at: ago(2.8) },
-  { id: "msg3", channelId: "c_general", authorId: "u_priya", text: "Testing a fix now — I'll post the proposal this afternoon.", at: ago(2.5) },
+  { id: "msg3", channelId: "c_general", authorId: "u_priya", text: "Testing a fix now; I'll post the proposal this afternoon.", at: ago(2.5) },
   { id: "msg4", channelId: "c_general", authorId: "u_saeed", text: "Good. Release candidate review is still on for next Thursday.", at: ago(2.2) },
   { id: "msg5", channelId: "c_release", authorId: "u_tomas", text: "Store checklist v2 is in the project files. Please add anything missing.", at: ago(26) },
   { id: "msg6", channelId: "c_release", authorId: "u_priya", text: "Screenshots for both stores are ready for review.", at: ago(25) },
@@ -353,7 +354,7 @@ const channels = [
     })),
 ];
 
-export function buildDemo(): AppData {
+function buildBaseData(): AppData {
   return {
     version: 1,
     workspace: { name: "Northwind", tagline: "Project OS" },
@@ -495,4 +496,43 @@ export function buildDemo(): AppData {
       },
     },
   };
+}
+
+/**
+ * Translate demo content in place when the language changes. Only values that
+ * still match a known demo translation are replaced, so edits survive.
+ */
+export function localizeDemoData(data: AppData, locale: Locale): AppData {
+  const v = (text: string) => demoValue(locale, text);
+  return {
+    ...data,
+    workspace: { ...data.workspace, tagline: v(data.workspace.tagline) },
+    members: data.members.map((m) => ({ ...m, role: v(m.role) })),
+    projects: data.projects.map((p) => ({ ...p, name: v(p.name), description: v(p.description) })),
+    phases: data.phases.map((p) => ({ ...p, name: v(p.name), description: v(p.description) })),
+    tasks: data.tasks.map((t) => ({ ...t, title: v(t.title) })),
+    risks: data.risks.map((r) => ({ ...r, title: v(r.title) })),
+    approvals: data.approvals.map((a) => ({ ...a, title: v(a.title) })),
+    boards: data.boards.map((b) => ({
+      ...b,
+      name: v(b.name),
+      nodes: b.nodes.map((n) => ({ ...n, text: v(n.text) })),
+    })),
+    channels: data.channels.map((c) => ({ ...c, name: v(c.name) })),
+    messages: data.messages.map((m) => ({ ...m, text: v(m.text) })),
+    events: data.events.map((e) => ({ ...e, title: v(e.title) })),
+    notifications: data.notifications.map((n) => ({ ...n, title: v(n.title) })),
+    activity: data.activity.map((a) => ({ ...a, target: v(a.target) })),
+    profile: {
+      ...data.profile,
+      role: v(data.profile.role),
+      department: v(data.profile.department),
+      jobTitle: v(data.profile.jobTitle),
+    },
+  };
+}
+
+export function buildDemo(locale: Locale = "en"): AppData {
+  const base = buildBaseData();
+  return locale === "en" ? base : localizeDemoData(base, locale);
 }

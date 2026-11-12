@@ -11,6 +11,7 @@ import { createPortal } from "react-dom";
 import { X, type LucideIcon } from "lucide-react";
 import type { Member } from "../lib/types";
 import { initials } from "../lib/metrics";
+import { useI18n } from "../lib/i18n";
 
 export type Tone = "brand" | "good" | "warn" | "bad" | "info" | "violet" | "muted";
 
@@ -252,7 +253,7 @@ export function Progress({
       aria-valuenow={Math.round(value)}
     >
       <div
-        className={cx("h-full rounded-full transition-[width] duration-300", fills[tone], className)}
+        className={cx("progress-fill h-full rounded-full transition-[width] duration-500 ease-out", fills[tone], className)}
         style={{ width: `${Math.max(0, Math.min(100, value))}%` }}
       />
     </div>
@@ -443,6 +444,7 @@ export function Modal({
   width?: string;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const { t } = useI18n();
 
   useEffect(() => {
     if (!open) return;
@@ -477,7 +479,7 @@ export function Modal({
         aria-modal="true"
         aria-label={title}
         className={cx(
-          "relative z-10 max-h-[92vh] w-full overflow-y-auto rounded-t-2xl border border-line bg-surface shadow-pop animate-fade-up sm:rounded-card",
+          "relative z-10 max-h-[92vh] w-full overflow-y-auto rounded-t-2xl border border-line bg-surface shadow-pop animate-modal-in sm:rounded-card",
           width
         )}
       >
@@ -486,7 +488,7 @@ export function Modal({
             <h2 className="text-lg font-bold">{title}</h2>
             {description && <p className="mt-0.5 text-sm text-muted">{description}</p>}
           </div>
-          <IconButton icon={X} label="Close" onClick={onClose} className="-me-1 -mt-1" />
+          <IconButton icon={X} label={t("action.close")} onClick={onClose} className="-me-1 -mt-1" />
         </div>
         <div className="px-5 py-5">{children}</div>
         {footer && (

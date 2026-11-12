@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Check, ClipboardCheck, Clock, FolderKanban, X } from "lucide-react";
 import { useI18n } from "../lib/i18n";
+import { fmtNumber } from "../lib/dates";
 import { useApp } from "../lib/store";
 import { fmtDate, relTime } from "../lib/dates";
 import { memberMap, phasesOf, projectMap } from "../lib/metrics";
@@ -53,7 +54,7 @@ export default function Approvals() {
         actions={
           <span className="inline-flex items-center gap-1.5 rounded-full border border-warn/20 bg-warn-soft px-3 py-1.5 text-xs font-semibold text-warn">
             <Clock size={13} aria-hidden />
-            {t("approvals.waitingCount", { n: pending.length })}
+            {t("approvals.waitingCount", { n: fmtNumber(pending.length, locale) })}
           </span>
         }
       />
@@ -102,7 +103,7 @@ export default function Approvals() {
                             <>
                               <span className="inline-flex items-center gap-1.5 text-xs text-ink-soft">
                                 <PhaseStatusPill status={phase.status} />
-                                {t("phase.progressHint", { pct: phaseProgress })}
+                                {t("phase.progressHint", { pct: fmtNumber(phaseProgress, locale) })}
                               </span>
                               <span className="text-xs text-muted">
                                 {t("common.due", { date: fmtDate(phase.due, locale) })}
@@ -184,7 +185,7 @@ export default function Approvals() {
 
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {[
-            { label: t("approvals.waitingCount", { n: pending.length }), value: pending.length, icon: Clock, tone: "warn" as const },
+            { label: t("approvals.waitingCount", { n: fmtNumber(pending.length, locale) }), value: pending.length, icon: Clock, tone: "warn" as const },
             {
               label: t("reports.approvedStatus"),
               value: data.approvals.filter((a) => a.status === "approved").length,
@@ -212,7 +213,7 @@ export default function Approvals() {
                 <item.icon size={16} strokeWidth={1.9} aria-hidden />
               </span>
               <div>
-                <div className="text-lg font-bold leading-6">{item.value}</div>
+                <div className="text-lg font-bold leading-6">{fmtNumber(item.value, locale)}</div>
                 <div className="text-2xs font-semibold uppercase tracking-[0.06em] text-faint">{item.label}</div>
               </div>
             </Card>

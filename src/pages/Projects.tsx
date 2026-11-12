@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { CalendarDays, FolderKanban, Plus, Search } from "lucide-react";
 import { useI18n } from "../lib/i18n";
 import { useApp } from "../lib/store";
-import { addDays, daysUntil, fmtDate, fmtNumber, fromDateInput, isOverdue, toDateInput } from "../lib/dates";
+import { addDays, daysUntil, fmtDate, fmtNumber, fmtPct, fromDateInput, isOverdue, toDateInput } from "../lib/dates";
 import { getMetrics, memberMap, projectApprovedPct, projectProgress } from "../lib/metrics";
 import type { Priority, ProjectStatus } from "../lib/types";
 import {
@@ -171,9 +171,14 @@ export default function Projects() {
                       <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-brand-50 text-brand-600">
                         <FolderKanban size={17} strokeWidth={1.8} aria-hidden />
                       </span>
-                      <span className="min-w-0">
+                      <span className="min-w-0 flex-1">
                         <span className="block truncate text-md font-semibold text-ink">{p.name}</span>
-                        <span className="mt-0.5 block truncate text-xs text-muted">{p.description}</span>
+                        <span className="mt-0.5 block truncate text-xs text-muted" title={p.description}>
+                          {p.description}
+                        </span>
+                      </span>
+                      <span className="hidden shrink-0 items-center md:flex">
+                        <AvatarGroup members={team} max={3} size="xs" />
                       </span>
                     </div>
                     <div className="md:block">
@@ -192,17 +197,16 @@ export default function Projects() {
                         {fmtDate(p.due, locale)}
                       </span>
                     </div>
-                    <div className="col-span-2 flex items-center gap-2 md:col-span-1">
-                      <Progress value={progress} className="max-w-[70px]" />
-                      <span className="w-8 shrink-0 text-end text-xs font-semibold text-ink-soft">
-                        {fmtNumber(progress, locale)}%
-                      </span>
-                      <span className="ms-auto hidden text-2xs text-faint lg:inline">
+                    <div className="col-span-2 min-w-0 md:col-span-1">
+                      <div className="flex items-center gap-2">
+                        <Progress value={progress} className="max-w-[78px]" />
+                        <span className="shrink-0 text-xs font-semibold text-ink-soft">
+                          {fmtPct(progress, locale)}
+                        </span>
+                      </div>
+                      <span className="mt-1 block truncate text-2xs text-faint">
                         {t("exec.approvedPhases", { pct: fmtNumber(approved, locale) })}
                       </span>
-                    </div>
-                    <div className="col-span-2 hidden items-center md:col-span-1 md:flex">
-                      <AvatarGroup members={team} max={3} size="xs" />
                     </div>
                   </Link>
                 );

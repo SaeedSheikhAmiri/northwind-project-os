@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { useI18n, LOCALE_META, type TKey } from "../lib/i18n";
 import { useApp } from "../lib/store";
-import { relTime } from "../lib/dates";
+import { fmtNumber, relTime } from "../lib/dates";
 import type { Locale, Notification } from "../lib/types";
 import { cx } from "./ui";
 import AiPanel from "./AiPanel";
@@ -159,7 +159,7 @@ function NotificationsMenu({ align = "end" }: { align?: "start" | "end" }) {
               <h3 className="text-md font-bold">{t("notif.title")}</h3>
               {unread > 0 && (
                 <span className="rounded-full bg-brand-50 px-2 py-0.5 text-2xs font-bold text-brand-700">
-                  {t("notif.newCount", { n: unread })}
+                  {t("notif.newCount", { n: fmtNumber(unread, locale) })}
                 </span>
               )}
             </div>
@@ -383,7 +383,7 @@ export default function Shell() {
             onClick={() => setDrawer(false)}
             aria-hidden
           />
-          <aside className="relative flex h-full w-[290px] flex-col border-e border-line bg-[#f8f9fc] shadow-pop animate-fade-in">
+          <aside className="drawer-panel relative flex h-full w-[290px] flex-col border-e border-line bg-[#f8f9fc] shadow-pop">
             <button
               type="button"
               aria-label={t("shell.closeMenu")}
@@ -398,7 +398,9 @@ export default function Shell() {
       )}
 
       <main className="min-h-screen pt-14 lg:ms-[264px] lg:pt-0">
-        <Outlet />
+        <div key={location.pathname} className="page-enter">
+          <Outlet />
+        </div>
       </main>
 
       <AiPanel />

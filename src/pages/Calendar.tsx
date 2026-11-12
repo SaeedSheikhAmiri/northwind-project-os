@@ -16,6 +16,7 @@ import {
   addDays,
   fmtDate,
   fmtDayNum,
+  fmtNumber,
   fmtMonthTitle,
   fromDateInput,
   monthMatrix,
@@ -235,7 +236,7 @@ export default function Calendar() {
                         >
                           {fmtDayNum(day.toISOString(), locale)}
                         </span>
-                        <div className="mt-1 space-y-0.5">
+                        <div className="mt-1 hidden space-y-0.5 sm:block">
                           {list.slice(0, 2).map((e) => (
                             <span
                               key={e.id}
@@ -251,8 +252,16 @@ export default function Calendar() {
                           ))}
                           {list.length > 2 && (
                             <span className="block px-1 text-[10px] font-semibold text-faint">
-                              {t("calendar.more", { n: list.length - 2 })}
+                              {t("calendar.more", { n: fmtNumber(list.length - 2, locale) })}
                             </span>
+                          )}
+                        </div>
+                        <div className="mt-1 flex flex-wrap items-center gap-1 px-0.5 sm:hidden" aria-hidden>
+                          {list.slice(0, 3).map((e) => (
+                            <span key={e.id} className={cx("h-1.5 w-1.5 rounded-full", KIND_DOT[e.kind])} />
+                          ))}
+                          {list.length > 3 && (
+                            <span className="text-[9px] font-semibold leading-none text-faint">+{fmtNumber(list.length - 3, locale)}</span>
                           )}
                         </div>
                       </button>
@@ -272,7 +281,7 @@ export default function Calendar() {
                       <span className={cx("inline-flex h-2 w-2 shrink-0 rounded-full", KIND_DOT[e.kind])} aria-hidden />
                       <div className="w-28 shrink-0">
                         <div className="text-sm font-semibold text-ink-soft">{fmtDate(e.date, locale)}</div>
-                        <div className="text-2xs text-faint">{e.time ?? "—"}</div>
+                        <div className="text-2xs text-faint">{e.time ?? "–"}</div>
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-sm font-medium text-ink">{e.title}</div>
