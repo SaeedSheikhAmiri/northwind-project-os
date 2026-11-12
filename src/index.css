@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Dana-FaNum";
+  src: url("/fonts/dana-fanum-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Dana-FaNum";
+  src: url("/fonts/dana-fanum-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Dana-FaNum";
+  src: url("/fonts/dana-fanum-demibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Dana-FaNum";
+  src: url("/fonts/dana-fanum-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Dana-FaNum";
+  src: url("/fonts/dana-fanum-extrabold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --primary: #4a51c2;
+    --chart-1: #4a51c2;
+    --chart-2: #0d8f6e;
+    --chart-3: #a9761a;
+    --chart-4: #bc4458;
+    --chart-5: #6d50c9;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-size: 13.5px;
+    line-height: 20px;
+    min-height: 100vh;
+  }
+
+  html[lang="fa"] body {
+    @apply font-fa;
+  }
+
+  html[lang="ar"] body {
+    @apply font-ar;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  ::selection {
+    background: #dfe2fb;
+    color: #23265a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #4a51c2;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  button,
+  [role="button"],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d5d8e6 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #d5d8e6;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  article,
+  section,
+  header,
+  footer,
+  nav,
+  main,
+  aside {
+    min-width: 0;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface border border-line rounded-card shadow-card;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 h-9 px-3.5 rounded-field text-sm font-semibold
+      transition-colors duration-150 cursor-pointer select-none whitespace-nowrap
+      disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-sm {
+    @apply h-8 px-3 text-sm;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-deep;
+  }
+
+  .btn-secondary {
+    @apply bg-surface border border-line-strong text-ink hover:bg-canvas;
+  }
+
+  .btn-ghost {
+    @apply text-ink-soft hover:bg-canvas-deep;
+  }
+
+  .btn-danger {
+    @apply text-bad hover:bg-bad-soft;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-full text-muted
+      transition-colors duration-150 hover:bg-canvas-deep hover:text-ink cursor-pointer;
+  }
+
+  .input {
+    @apply h-9 w-full rounded-field border border-line-strong bg-surface px-3 text-base text-ink
+      placeholder:text-faint transition-colors duration-150
+      hover:border-[#c3c7da] focus:border-primary focus:outline-none focus:ring-2 focus:ring-brand-100;
+  }
+
+  .textarea {
+    @apply w-full rounded-field border border-line-strong bg-surface px-3 py-2 text-base text-ink
+      placeholder:text-faint transition-colors duration-150
+      hover:border-[#c3c7da] focus:border-primary focus:outline-none focus:ring-2 focus:ring-brand-100;
+  }
+
+  .select {
+    @apply h-9 w-full appearance-none rounded-field border border-line-strong bg-surface px-3 pe-8 text-base text-ink
+      cursor-pointer transition-colors duration-150
+      hover:border-[#c3c7da] focus:border-primary focus:outline-none focus:ring-2 focus:ring-brand-100;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236d7488' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+  }
+
+  [dir="rtl"] .select {
+    background-position: left 10px center;
+  }
+
+  .label {
+    @apply text-2xs font-bold uppercase tracking-[0.09em] text-faint;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-[3px] text-xs font-semibold leading-4;
+  }
+
+  .menu {
+    @apply absolute z-50 rounded-xl border border-line bg-surface shadow-pop animate-fade-in;
+  }
+
+  .nav-item {
+    @apply flex h-9 items-center gap-2.5 rounded-[9px] px-3 text-base font-medium text-ink-soft
+      transition-colors duration-150 hover:bg-canvas-deep hover:text-ink;
+  }
+
+  .nav-item-active {
+    @apply bg-brand-50 text-brand-700 hover:bg-brand-50 hover:text-brand-700;
+  }
+
+  .tab {
+    @apply inline-flex h-8 items-center rounded-full px-3 text-sm font-semibold text-muted
+      transition-colors duration-150 hover:text-ink cursor-pointer;
+  }
+
+  .tab-active {
+    @apply bg-surface text-ink shadow-card border border-line;
+  }
+
+  .row-hover {
+    @apply transition-colors duration-150 hover:bg-canvas/60;
+  }
+
+  .divide-line > * + * {
+    @apply border-t border-line;
+  }
+}
+
+@layer utilities {
+  [dir="rtl"] .dir-flip {
+    transform: scaleX(-1);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(circle, #cfd3e2 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
