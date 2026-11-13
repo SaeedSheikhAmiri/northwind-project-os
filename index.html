@@ -6,7 +6,9 @@
     <meta name="theme-color" content="#f3f4f9" />
     <title>Northwind — Project OS</title>
     <script>
-      if (location.protocol === "file:") location.replace("./northwind-demo.html");
+      if (location.protocol === "file:" && !location.pathname.endsWith("northwind-demo.html")) {
+        location.replace("./northwind-demo.html");
+      }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
